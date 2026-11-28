@@ -1,28 +1,115 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Net Canvas is an Android sketchbook for drawing with friends on the same Wi-Fi.">
-<title>Net Canvas by Guruzio</title>
-<style>
-:root { color-scheme: light dark }
-body { font: 1rem/1.6 system-ui, sans-serif; padding: 1.5rem; max-width: 40rem; margin: 5vh auto }
-a { color: LinkText }
-</style>
-<main>
-<h1>Net Canvas</h1>
-<p>Draw on a shared canvas with friends on the same Wi-Fi.</p>
-<p>같은 Wi-Fi에서 친구와 한 캔버스에 그림을 그리는 Android 앱입니다.</p>
-<section aria-labelledby="closed-beta">
-<h2 id="closed-beta">Android closed beta <span lang="ko">· 비공개 테스트</span></h2>
-<p>One Android 10+ phone or tablet is enough. Try a short sketch, a layer, and saving and reopening it. If you have two devices on one Wi-Fi network, you can also try drawing together.</p>
-<p lang="ko">Android 10 이상 기기 한 대로 스케치, 레이어, 보관함을 써 볼 수 있습니다. 같은 Wi-Fi에 기기가 두 대 있으면 함께 그리기도 시험할 수 있습니다.</p>
-<p>Available in South Korea, the US, Japan, and Taiwan. Email the Google account address you use for Play. After you receive access, join with that account and stay opted in for 14 consecutive days.</p>
-<p lang="ko">대한민국·미국·일본·대만에서 참여할 수 있습니다. Play에 사용하는 Google 계정 이메일을 보내 주세요. 참여 권한을 받은 뒤 같은 계정으로 참여하고 14일 연속 유지해 주세요.</p>
-<p><a href="mailto:guru1013@gmail.com?subject=Net%20Canvas%20closed%20beta">Request an invite · 참여 신청</a></p>
-<p><a href="https://play.google.com/apps/testing/com.guru.netcanvas">Google Play closed test · Play 테스트 참여</a></p>
-</section>
-<p><a href="net-canvas-privacy/">Privacy policy · 개인정보처리방침</a></p>
-<p>Guruzio</p>
-</main>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Draw one comic panel together on Android. Join the Net Canvas closed beta to try solo sketching and live co-drawing over Wi-Fi.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Net Canvas · Android closed beta">
+  <meta property="og:description" content="One Android device for solo sketching or two on the same Wi-Fi for live co-drawing.">
+  <meta property="og:image" content="https://guru1013.github.io/assets/net-canvas-cover.webp">
+  <link rel="canonical" href="https://guru1013.github.io/">
+  <title>Net Canvas · Android closed beta</title>
+  <style>
+    :root { color-scheme: light; --paper: #f9f5f0; --surface: #fffdfa; --text: #242137; --muted: #60596e; --edge: #e8dfeb; --accent: #604292 }
+    * { box-sizing: border-box }
+    body { margin: 0; background: var(--paper); color: var(--text); font: 1rem/1.6 system-ui, sans-serif }
+    header, main, footer { width: min(65rem, 100% - 2.5rem); margin-inline: auto }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .65rem; padding-block: 1.2rem }
+    .brand { font-weight: 750; font-size: 1.2rem; letter-spacing: -.035em; color: var(--text); text-decoration: none }
+    nav { display: flex; gap: .3rem 1rem; flex-wrap: wrap; align-items: center }
+    a { color: var(--accent); text-underline-offset: .16em }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px }
+    h1, h2, p { margin: 0 }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.8rem); line-height: 1.06; letter-spacing: -.055em; max-width: 11ch }
+    h2 { font-size: 1.32rem; line-height: 1.3 }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(1rem, 4vw, 3rem); align-items: center; border: 1px solid var(--edge); background: var(--surface); border-radius: 1.4rem; padding: clamp(1rem, 4vw, 2.55rem) }
+    .hero-copy { display: grid; gap: .85rem; grid-template-columns: minmax(0, 1fr); justify-items: start }
+    .hero img { width: 100%; height: auto; border-radius: .9rem; display: block }
+    .hero p, footer { color: var(--muted) }
+    .panel { scroll-margin-top: 1rem; padding: 1.25rem; background: var(--surface); border: 1px solid var(--edge); border-radius: 1rem; display: grid; gap: .7rem }
+    .panel ol { padding-inline-start: 1.3rem; margin: 0; display: grid; gap: .32rem }
+    .panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding-block: 1rem }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem }
+    .button { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .5rem .9rem; color: white; background: var(--accent); border-radius: .65rem; text-decoration: none; font-weight: 650 }
+    .button:hover { background: #492f74 }
+    footer { padding: .3rem 0 1.7rem; display: flex; flex-wrap: wrap; gap: .45rem 1rem }
+    @media (max-width: 42rem) { .hero, .panels { grid-template-columns: minmax(0, 1fr) } }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Net Canvas</a>
+    <nav aria-label="Beta languages">
+      <a href="#closed-beta" lang="en">English</a>
+      <a href="#beta-ko" lang="ko">한국어</a>
+      <a href="#beta-ja" lang="ja">日本語</a>
+      <a href="#beta-zh-hant" lang="zh-Hant">繁體中文</a>
+    </nav>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="hero-copy">
+        <h1>Draw one panel together.</h1>
+        <p>Sketch on your own or share a canvas over the same Wi-Fi. Take the line art while your partner adds colour.</p>
+        <a class="button" href="#closed-beta">Join the Android closed beta</a>
+      </div>
+      <img src="assets/net-canvas-cover.webp" width="1024" height="500" alt="Two pens work on the same manga illustration, one drawing the lines and one adding lavender colour">
+    </div>
+    <div class="panels">
+      <section class="panel" aria-labelledby="closed-beta">
+        <h2 id="closed-beta">Android closed beta</h2>
+        <p>One Android 10+ phone or tablet is enough. Sketch a little, try a layer, then save and reopen the drawing. With two devices on the same Wi-Fi, try a shared canvas.</p>
+        <ol>
+          <li>Request an invite with the Google account you use for Play. The beta is available in South Korea, the US, Japan, and Taiwan.</li>
+          <li>After you receive access, use the same account to opt in and install. Stay opted in for 14 consecutive days.</li>
+        </ol>
+        <div class="actions">
+          <a class="button" href="mailto:guru1013@gmail.com?subject=Net%20Canvas%20closed%20beta">Request an invite by email</a>
+          <a href="https://play.google.com/apps/testing/com.guru.netcanvas">Join on Google Play</a>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="beta-ko" lang="ko">
+        <h2 id="beta-ko">Android 비공개 테스트</h2>
+        <p>Android 10 이상 기기 한 대로 참여할 수 있어요. 짧게 스케치하고, 레이어를 써 본 뒤 보관함에서 그림을 다시 열어 보세요. 같은 Wi-Fi에 기기가 두 대 있으면 함께 그리기도 시험할 수 있어요.</p>
+        <ol>
+          <li>Play에 사용하는 Google 계정으로 초대를 신청해 주세요. 대한민국·미국·일본·대만에서 참여할 수 있습니다.</li>
+          <li>참여 권한을 받은 뒤 같은 계정으로 테스트에 참여하고 설치해 주세요. 참여 상태를 14일 연속 유지해 주세요.</li>
+        </ol>
+        <div class="actions">
+          <a class="button" href="mailto:guru1013@gmail.com?subject=Net%20Canvas%20closed%20beta">이메일로 초대 신청</a>
+          <a href="https://play.google.com/apps/testing/com.guru.netcanvas">Google Play에서 참여</a>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="beta-ja" lang="ja">
+        <h2 id="beta-ja">Android クローズドテスト</h2>
+        <p>Android 10 以降のスマートフォンやタブレットが1台あれば参加できます。短いスケッチを描いてレイヤーを使い、保存した絵をもう一度開いてみてください。同じ Wi-Fi に端末が2台あれば、共同作画も試せます。</p>
+        <ol>
+          <li>Google Play で使うアカウントから招待を申請してください。日本、韓国、米国、台湾で参加できます。</li>
+          <li>参加できるようになったら、同じアカウントでテストに登録してインストールし、14日間続けて参加してください。</li>
+        </ol>
+        <div class="actions">
+          <a class="button" href="mailto:guru1013@gmail.com?subject=Net%20Canvas%20closed%20beta">メールで招待を申請</a>
+          <a href="https://play.google.com/apps/testing/com.guru.netcanvas">Google Play で参加</a>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="beta-zh-hant" lang="zh-Hant">
+        <h2 id="beta-zh-hant">Android 封閉測試</h2>
+        <p>一台搭載 Android 10 或更新版本的手機或平板即可參加。畫一張小草圖、試用圖層，再儲存並重新開啟作品。若有兩台裝置連上同一個 Wi-Fi，也可以試試一起畫畫。</p>
+        <ol>
+          <li>請使用你在 Google Play 上使用的帳號申請邀請。測試開放給台灣、南韓、美國和日本的使用者。</li>
+          <li>取得權限後，請用同一個帳號加入測試、安裝應用程式，並連續保留測試資格 14 天。</li>
+        </ol>
+        <div class="actions">
+          <a class="button" href="mailto:guru1013@gmail.com?subject=Net%20Canvas%20closed%20beta">透過電子郵件申請邀請</a>
+          <a href="https://play.google.com/apps/testing/com.guru.netcanvas">在 Google Play 上加入</a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <span>Guruzio</span>
+    <a href="net-canvas-privacy/">Privacy policy <span lang="ko">· 개인정보처리방침</span></a>
+  </footer>
+</body>
 </html>
